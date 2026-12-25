@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { Suspense, useEffect } from "react";
+import { Nav } from "@/components/Nav";
 import { SlowNotice } from "@/components/SlowNotice";
 import { useAuth } from "@/lib/auth";
 
@@ -10,7 +10,6 @@ import { useAuth } from "@/lib/auth";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { status, logout } = useAuth();
   const router = useRouter();
-  const path = usePathname();
 
   useEffect(() => {
     if (status === "out") router.replace("/login");
@@ -35,10 +34,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <header className="bar">
-        <nav aria-label="Main">
-          <Link href="/" aria-current={path === "/" ? "page" : undefined}>Links</Link>
-          <Link href="/ask" aria-current={path === "/ask" ? "page" : undefined}>Ask</Link>
-        </nav>
+        <Suspense fallback={<nav />}>
+          <Nav />
+        </Suspense>
         <button className="quiet" onClick={logout}>Log out</button>
       </header>
       <main>{children}</main>
