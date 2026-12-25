@@ -38,7 +38,11 @@ export default function AskPage() {
         <button disabled={busy}>{busy ? "Thinking…" : "Ask"}</button>
       </form>
       <p className="muted">
-        A language model turns your question into a database query, so check the query before you rely on the answer. For example:
+        A language model turns your question into a database query, so check the query before you rely on the answer.
+      </p>
+      <p className="muted">
+        Your question is sent to Google Gemini&apos;s free plan. Google may use it to improve its products, and people may read it,
+        so leave out personal information. Not offered to users in the European Economic Area, Switzerland or the United Kingdom.
       </p>
       <div className="row">
         {EXAMPLES.map((example) => (
